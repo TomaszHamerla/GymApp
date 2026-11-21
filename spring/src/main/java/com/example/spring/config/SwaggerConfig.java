@@ -17,9 +17,9 @@ public class SwaggerConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("GymApp REST API")
+                        .title("GymTrack REST API")
                         .version("1.0.0")
-                        .description("Kompletna dokumentacja interfejsu REST API aplikacji treningowej GymApp. " +
+                        .description("Kompletna dokumentacja interfejsu REST API aplikacji treningowej GymTrack. " +
                                 "System obsługuje rejestrację z aktywacją mailową, autoryzację JWT oraz zarządzanie ćwiczeniami i treningami.")
                 )
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))

@@ -1,4 +1,4 @@
-// Plik generowany automatycznie przed budowaniem aplikacji
+﻿// Plik generowany automatycznie przed budowaniem aplikacji
 export const buildInfo = {
   buildDate: 'dev',
   buildTimestamp: 0,

@@ -1,4 +1,4 @@
-# GymApp – System do monitorowania treningów
+# GymTrack – System do monitorowania treningów
 
 Aplikacja składa się z:
 - **Backendu:** Spring Boot 3 (Java 21), Spring Security, JWT (tokeny w ciasteczkach Http/Lax), Hibernate/JPA, JavaMailSender + Thymeleaf (wiadomości e-mail z aktywacją konta).

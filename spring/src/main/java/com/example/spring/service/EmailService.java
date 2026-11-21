@@ -36,7 +36,7 @@ public class EmailService {
 
             helper.setText(process, true);
             helper.setTo(to);
-            helper.setSubject("Aktywacja konta na siłowni");
+            helper.setSubject("Aktywacja konta - GymTrack");
             helper.setFrom("javaprojectmeil@gmail.com", "gymTrack-noreply");
 
             javaMailSender.send(mimeMessage);

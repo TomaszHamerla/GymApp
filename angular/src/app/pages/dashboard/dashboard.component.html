@@ -192,11 +192,10 @@
       <div *ngIf="filteredHistory.length > 0" class="history-cards-grid">
         <article *ngFor="let workout of filteredHistory" class="history-card">
           <div class="card-left-media">
-            <img
+            <app-exercise-gif
               [src]="workout.exercise.gifUrl || 'assets/exercises/exercise_' + workout.exercise.id + '.gif'"
               [alt]="workout.exercise.name"
-              class="history-thumb"
-              (error)="onImageError($event, workout)" />
+              class="history-thumb" />
           </div>
 
           <div class="card-main-info">

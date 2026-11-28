@@ -24,6 +24,7 @@ import {
   WorkoutRequest,
   WorkoutSet
 } from '../../models';
+import { ExerciseGifComponent } from '../../components/exercise-gif/exercise-gif.component';
 
 @Component({
   selector: 'app-workout',
@@ -40,7 +41,8 @@ import {
     TagModule,
     ToastModule,
     ToolbarModule,
-    CheckboxModule
+    CheckboxModule,
+    ExerciseGifComponent
   ],
   providers: [MessageService],
   templateUrl: './workout.component.html',

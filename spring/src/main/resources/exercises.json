@@ -8,7 +8,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "glutes",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_1.gif",
+    "gifUrl": "/assets/exercises/exercise_1.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/qXTaZnJ.gif",
     "instructions": "Stań w rozkroku na szerokość barków, z lekko rozstawionymi na zewnątrz palcami stóp. Trzymaj sztangę na górnej części pleców, opierając ją na mięśniach czworobocznych lub tylnych aktonach barków. Napnij mięśnie tułowia i utrzymuj uniesioną klatkę piersiową, rozpoczynając opuszczanie ciała. Ugnij kolana i biodra, cofając biodra w dół, jakbyś siadał na krześle. Opuszczaj się, aż uda będą równoległe do podłoża lub nieco niżej. Utrzymuj kolana w linii ze stopami, a ciężar ciała w piętach. Wypchnij się przez pięty, wracając do pozycji stojącej, prostując biodra i kolana. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Stand with your feet shoulder-width apart, toes slightly turned out. Hold the barbell across your upper back, resting it on your traps or rear delts. Engage your core and keep your chest up as you begin to lower your body down. Bend at the knees and hips, pushing your hips back and down as if sitting into a chair. Lower yourself until your thighs are parallel to the ground or slightly below. Keep your knees in line with your toes and your weight in your heels. Drive through your heels to stand back up, extending your hips and knees. Repeat for the desired number of repetitions."
@@ -22,7 +22,7 @@
     "bodyPart": "chest",
     "targetMuscle": "pectorals",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_2.gif",
+    "gifUrl": "/assets/exercises/exercise_2.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/EIeI8Vf.gif",
     "instructions": "Połóż się płasko na ławce, stopy oprzyj płasko na podłodze, a plecy przyciśnij do ławki. Chwyć sztangę chwytem nachwytem nieco szerszym niż szerokość barków. Zdejmij sztangę ze stojaka i utrzymuj ją bezpośrednio nad klatką piersiową przy w pełni wyprostowanych rękach. Powoli opuszczaj sztangę w kierunku klatki piersiowej, trzymając łokcie blisko ciała. Zatrzymaj się na chwilę, gdy sztanga dotknie klatki piersiowej. Wypchnij sztangę z powrotem do pozycji wyjściowej, prostując ręce. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench. Grasp the barbell with an overhand grip slightly wider than shoulder-width apart. Lift the barbell off the rack and hold it directly above your chest with your arms fully extended. Lower the barbell slowly towards your chest, keeping your elbows tucked in. Pause for a moment when the barbell touches your chest. Push the barbell back up to the starting position by extending your arms. Repeat for the desired number of repetitions."
@@ -36,7 +36,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "glutes",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_3.gif",
+    "gifUrl": "/assets/exercises/exercise_3.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/ila4NZS.gif",
     "instructions": "Stań w rozkroku na szerokość barków, ze sztangą leżącą na podłodze przed tobą. Ugnij kolana i pochyl się w biodrach, aby opuścić tułów i chwycić sztangę chwytem nachwytem, dłonie nieco szerzej niż szerokość barków. Utrzymując proste plecy i uniesioną klatkę piersiową, odepchnij się piętami, unosząc sztangę z podłogi, prostując biodra i kolana. Gdy staniesz prosto, ściśnij pośladki i utrzymuj napięcie mięśni tułowia. Opuść sztangę z powrotem na podłogę, uginając biodra i kolana, utrzymując proste plecy. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Stand with your feet shoulder-width apart and the barbell on the ground in front of you. Bend your knees and hinge at the hips to lower your torso and grip the barbell with an overhand grip, hands slightly wider than shoulder-width apart. Keep your back straight and chest lifted as you drive through your heels to lift the barbell off the ground, extending your hips and knees. As you stand up straight, squeeze your glutes and keep your core engaged. Lower the barbell back down to the ground by bending at the hips and knees, keeping your back straight. Repeat for the desired number of repetitions."
@@ -50,7 +50,7 @@
     "bodyPart": "shoulders",
     "targetMuscle": "delts",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_4.gif",
+    "gifUrl": "/assets/exercises/exercise_4.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/wdRZISl.gif",
     "instructions": "Stań ze stopami na szerokość barków, trzymając sztangę chwytem nachwytem, z dłońmi nieco węższymi niż na szerokość barków. Unieś sztangę na wysokość barków, trzymając łokcie blisko ciała. Wypchnij sztangę nad głowę, w pełni prostując ramiona. Opuść sztangę z powrotem na wysokość barków. Powtórz zadaną liczbę powtórzeń.",
     "instructionsEn": "Stand with your feet shoulder-width apart and hold the barbell with an overhand grip, hands slightly closer than shoulder-width apart. Lift the barbell to shoulder height, keeping your elbows close to your body. Press the barbell overhead, extending your arms fully. Lower the barbell back to shoulder height. Repeat for the desired number of repetitions."
@@ -64,7 +64,7 @@
     "bodyPart": "back",
     "targetMuscle": "lats",
     "equipment": "Masa ciała",
-    "gifUrl": "assets/exercises/exercise_5.gif",
+    "gifUrl": "/assets/exercises/exercise_5.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/lBDjFxJ.gif",
     "instructions": "Zwiśnij na drążku do podciągania, dłońmi skierowanymi od siebie i rękami w pełni wyprostowanymi. Napnij mięśnie brzucha i ściśnij łopatki. Podciągnij ciało w kierunku drążka, uginając łokcie i przyciągając klatkę piersiową do drążka. Zatrzymaj się na szczycie ruchu, a następnie powoli opuść ciało z powrotem do pozycji wyjściowej. Powtórz zalecaną liczbę razy.",
     "instructionsEn": "Hang from a pull-up bar with your palms facing away from you and your arms fully extended. Engage your core and squeeze your shoulder blades together. Pull your body up towards the bar by bending your elbows and bringing your chest towards the bar. Pause at the top of the movement, then slowly lower your body back down to the starting position. Repeat for the desired number of repetitions."
@@ -78,7 +78,7 @@
     "bodyPart": "chest",
     "targetMuscle": "pectorals",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_6.gif",
+    "gifUrl": "/assets/exercises/exercise_6.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/ns0SIbU.gif",
     "instructions": "Ustaw ławkę skośną pod kątem 45 stopni. Usiądź na ławce, stopy oprzyj płasko na podłodze, plecy mocno oparte o ławkę. Chwyć hantle w obie ręce, dłonie skierowane do przodu, i unieś je na wysokość barków. Powoli opuść hantle po bokach klatki piersiowej, utrzymując łokcie pod kątem 90 stopni. Wypchnij hantle z powrotem do pozycji wyjściowej, w pełni prostując ramiona. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Set up an incline bench at a 45-degree angle. Sit on the bench with your feet flat on the ground and your back pressed firmly against the bench. Hold a dumbbell in each hand, palms facing forward, and lift them to shoulder height. Slowly lower the dumbbells to the sides of your chest, keeping your elbows at a 90-degree angle. Push the dumbbells back up to the starting position, fully extending your arms. Repeat for the desired number of repetitions."
@@ -92,7 +92,7 @@
     "bodyPart": "chest",
     "targetMuscle": "pectorals",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_7.gif",
+    "gifUrl": "/assets/exercises/exercise_7.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/yz9nUhF.gif",
     "instructions": "Połóż się płasko na ławce, trzymając hantle w obu rękach, dłonie skierowane do siebie. Wyprostuj ramiona prosto nad klatką piersiową, z lekkim ugięciem w łokciach. Utrzymując lekkie ugięcie w łokciach, opuść ramiona na boki szerokim łukiem, aż poczujesz rozciąganie w klatce piersiowej. Zatrzymaj się na chwilę, a następnie wykonaj ruch odwrotny, przywracając hantle do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Lie flat on a bench with a dumbbell in each hand, palms facing each other. Extend your arms straight up over your chest, with a slight bend in your elbows. Keeping a slight bend in your elbows, lower your arms out to the sides in a wide arc until you feel a stretch in your chest. Pause for a moment, then reverse the movement and bring the dumbbells back up to the starting position. Repeat for the desired number of repetitions."
@@ -106,7 +106,7 @@
     "bodyPart": "chest",
     "targetMuscle": "pectorals",
     "equipment": "Masa ciała",
-    "gifUrl": "assets/exercises/exercise_8.gif",
+    "gifUrl": "/assets/exercises/exercise_8.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/I4hDWkc.gif",
     "instructions": "Rozpocznij w wysokiej pozycji deski z dłońmi ustawionymi nieco szerzej niż barki i stopami złączonymi. Napnij mięśnie brzucha i opuść ciało w kierunku podłogi, uginając łokcie i trzymając ciało w linii prostej. Zatrzymaj się na chwilę, gdy klatka piersiowa znajdzie się tuż nad podłogą, a następnie odepchnij się z powrotem do pozycji wyjściowej, prostując ręce. Powtórz zalecaną liczbę razy.",
     "instructionsEn": "Start in a high plank position with your hands slightly wider than shoulder-width apart and your feet together. Engage your core and lower your body towards the ground by bending your elbows, keeping your body in a straight line. Pause for a moment when your chest is just above the ground, then push yourself back up to the starting position by straightening your arms. Repeat for the desired number of repetitions."
@@ -120,7 +120,7 @@
     "bodyPart": "chest",
     "targetMuscle": "pectorals",
     "equipment": "Masa ciała",
-    "gifUrl": "assets/exercises/exercise_9.gif",
+    "gifUrl": "/assets/exercises/exercise_9.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/9WTm7dq.gif",
     "instructions": "Ustaw się na poręczach równoległych, ramiona w pełni wyprostowane, ciało proste. Opuść ciało, zginając łokcie, aż barki znajdą się poniżej łokci. Wypchnij ciało z powrotem do pozycji wyjściowej, prostując ramiona. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Position yourself on parallel bars with your arms fully extended and your body straight. Lower your body by bending your elbows until your shoulders are below your elbows. Push yourself back up to the starting position by straightening your arms. Repeat for the desired number of repetitions."
@@ -134,7 +134,7 @@
     "bodyPart": "back",
     "targetMuscle": "upper back",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_10.gif",
+    "gifUrl": "/assets/exercises/exercise_10.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/eZyBC3j.gif",
     "instructions": "Stań w rozkroku na szerokość barków, kolana lekko ugięte. Pochyl tułów w biodrach, utrzymując proste plecy i uniesioną klatkę piersiową. Chwyć sztangę chwytem nachwytem, dłonie nieco szerzej niż szerokość barków. Przyciągnij sztangę w kierunku dolnej części klatki piersiowej, ściągając łopatki i napinając mięśnie grzbietu. Zatrzymaj się na chwilę na górze, a następnie powoli opuść sztangę do pozycji wyjściowej. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Stand with your feet shoulder-width apart and knees slightly bent. Bend forward at the hips while keeping your back straight and chest up. Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart. Pull the barbell towards your lower chest by retracting your shoulder blades and squeezing your back muscles. Pause for a moment at the top, then slowly lower the barbell back to the starting position. Repeat for the desired number of repetitions."
@@ -148,7 +148,7 @@
     "bodyPart": "back",
     "targetMuscle": "lats",
     "equipment": "Wyciąg",
-    "gifUrl": "assets/exercises/exercise_11.gif",
+    "gifUrl": "/assets/exercises/exercise_11.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/LEprlgG.gif",
     "instructions": "Usiądź na maszynie do ściągania drążka, umieszczając kolana pod wałkami. Chwyć drążek wyciągu nachwytem, nieco szerzej niż na szerokość barków. Odchyl się lekko do tyłu i trzymaj klatkę piersiową uniesioną, zachowując lekkie wygięcie w dolnej części pleców. Przyciągnij drążek w dół do górnej części klatki piersiowej, ściągając łopatki. Zatrzymaj się na moment na dole ruchu, a następnie powoli wróć z drążkiem do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Sit on the lat pulldown machine with your knees positioned under the pads. Grasp the cable bar with an overhand grip, slightly wider than shoulder-width apart. Lean back slightly and keep your chest up, maintaining a slight arch in your lower back. Pull the bar down towards your upper chest, squeezing your shoulder blades together. Pause for a moment at the bottom of the movement, then slowly release the bar back to the starting position. Repeat for the desired number of repetitions."
@@ -162,7 +162,7 @@
     "bodyPart": "back",
     "targetMuscle": "upper back",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_12.gif",
+    "gifUrl": "/assets/exercises/exercise_12.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/C0MA9bC.gif",
     "instructions": "Stań w rozkroku na szerokość barków, trzymając hantlę w jednej ręce, z dłonią skierowaną w stronę ciała. Ugnij lekko kolana i pochyl tułów w biodrach, utrzymując proste plecy i napięty brzuch. Pozwól, aby hantla zwisała prosto w dół w stronę podłogi, z ramieniem w pełni wyprostowanym. Podciągnij hantlę w stronę klatki piersiowej, trzymając łokieć blisko ciała i ściągając łopatki. Zatrzymaj się na chwilę na górze, a następnie powoli opuść hantlę z powrotem do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń, a następnie zmień stronę.",
     "instructionsEn": "Stand with your feet shoulder-width apart, holding a dumbbell in one hand with your palm facing your body. Bend your knees slightly and hinge forward at the hips, keeping your back straight and your core engaged. Let the dumbbell hang straight down towards the floor, with your arm fully extended. Pull the dumbbell up towards your chest, keeping your elbow close to your body and squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch sides."
@@ -176,7 +176,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "glutes",
     "equipment": "Maszyna",
-    "gifUrl": "assets/exercises/exercise_13.gif",
+    "gifUrl": "/assets/exercises/exercise_13.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/2Qh2J1e.gif",
     "instructions": "Wyreguluj siedzisko suwnicy tak, aby kolana znajdowały się pod kątem 90 stopni, gdy stopy są oparte na platformie. Usiądź na suwnicy, opierając plecy płasko o oparcie, a stopy rozstawione na szerokość barków na platformie. Chwyć uchwyty po bokach siedziska dla stabilności. Naciśnij platformę, aby wyprostować nogi, prostując je całkowicie. Zatrzymaj się na chwilę w górnej pozycji, a następnie powoli ugnij kolana, aby opuścić platformę z powrotem do pozycji wyjściowej. Powtórz zadaną liczbę powtórzeń.",
     "instructionsEn": "Adjust the seat of the sled machine so that your knees are at a 90-degree angle when your feet are on the footplate. Sit on the sled machine with your back flat against the backrest and your feet shoulder-width apart on the footplate. Grip the handles on the sides of the seat for stability. Push against the footplate to extend your legs, straightening them completely. Pause for a moment at the top, then slowly bend your knees to lower the footplate back to the starting position. Repeat for the desired number of repetitions."
@@ -190,7 +190,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "quads",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_14.gif",
+    "gifUrl": "/assets/exercises/exercise_14.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/qx4fgX7.gif",
     "instructions": "Stań w rozkroku na szerokość barków, trzymając hantle w obu dłoniach. Zrób krok do przodu jedną nogą i ustaw stopy tak, aby przednia stopa była płasko na podłodze, a tylna oparta na ławce lub stopniu. Opuść ciało, zginając przednie kolano i biodro, trzymając tylne kolano lekko zgięte, a tylną piętę uniesioną nad podłogę. Kontynuuj obniżanie, aż przednie udo będzie równoległe do podłogi, a następnie wypchnij się przez przednią piętę, wracając do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń, a następnie zmień nogi i powtórz.",
     "instructionsEn": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand. Take a step forward with one foot and position your feet so that your front foot is flat on the ground and your back foot is elevated on a bench or step. Lower your body by bending your front knee and hip, keeping your back knee slightly bent and your back heel off the ground. Continue lowering until your front thigh is parallel to the ground, then push through your front heel to return to the starting position. Repeat for the desired number of repetitions, then switch legs and repeat."
@@ -204,7 +204,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "glutes",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_15.gif",
+    "gifUrl": "/assets/exercises/exercise_15.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/RRWFUcw.gif",
     "instructions": "Stań w rozkroku na szerokość barków, trzymając hantle w obu rękach. Zrób krok w przód prawą nogą, opuszczając ciało do pozycji wypadu. Trzymaj proste plecy i uniesioną klatkę piersiową, opuszczając ciało. Odepchnij się prawą piętą, aby wrócić do pozycji wyjściowej. Powtórz z lewą nogą. Wykonuj naprzemiennie na obie nogi przez zalecaną liczbę powtórzeń.",
     "instructionsEn": "Stand with your feet shoulder-width apart, holding a dumbbell in each hand. Take a step forward with your right foot, lowering your body into a lunge position. Keep your back straight and your chest up as you lower your body. Push through your right heel to return to the starting position. Repeat with your left leg. Alternate legs for the desired number of repetitions."
@@ -218,7 +218,7 @@
     "bodyPart": "upper legs",
     "targetMuscle": "glutes",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_16.gif",
+    "gifUrl": "/assets/exercises/exercise_16.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/wQ2c4XD.gif",
     "instructions": "Stań w rozkroku na szerokość barków, palce stóp skierowane do przodu. Chwyć sztangę chwytem nachwytem, dłonie nieco szerzej niż szerokość barków. Pochyl się w biodrach, utrzymując proste plecy i lekko ugięte kolana. Opuszczaj sztangę w kierunku podłogi, trzymając ją blisko ciała. Poczuj rozciąganie mięśni dwugłowych uda podczas opuszczania sztangi. Gdy poczujesz rozciąganie w tych mięśniach, wypchnij biodra do przodu i wyprostuj się. Ściśnij pośladki na szczycie ruchu. Opuść sztangę z powrotem do pozycji wyjściowej i powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Stand with your feet shoulder-width apart and your toes pointing forward. Hold the barbell with an overhand grip, hands slightly wider than shoulder-width apart. Bend at the hips, keeping your back straight and your knees slightly bent. Lower the barbell towards the ground, keeping it close to your body. Feel the stretch in your hamstrings as you lower the barbell. Once you feel a stretch in your hamstrings, push your hips forward and stand up straight. Squeeze your glutes at the top of the movement. Lower the barbell back down to the starting position and repeat for the desired number of repetitions."
@@ -232,7 +232,7 @@
     "bodyPart": "lower legs",
     "targetMuscle": "calves",
     "equipment": "Masa ciała",
-    "gifUrl": "assets/exercises/exercise_17.gif",
+    "gifUrl": "/assets/exercises/exercise_17.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/8ozhUIZ.gif",
     "instructions": "Stań ze stopami na szerokość barków i umieść sztangę na górnej części pleców. Unieś pięty nad podłogę jak najwyżej, opierając się tylko na palcach stóp. Zatrzymaj się na chwilę w górnej pozycji, a następnie powoli opuść pięty z powrotem do pozycji wyjściowej. Powtórz zadaną liczbę powtórzeń.",
     "instructionsEn": "Stand with your feet shoulder-width apart and place a barbell across your upper back. Raise your heels off the ground as high as possible, using only your toes. Pause for a moment at the top, then slowly lower your heels back down to the starting position. Repeat for the desired number of repetitions."
@@ -246,7 +246,7 @@
     "bodyPart": "shoulders",
     "targetMuscle": "delts",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_18.gif",
+    "gifUrl": "/assets/exercises/exercise_18.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/DsgkuIt.gif",
     "instructions": "Stań w rozkroku na szerokość barków i chwyć hantle w obie ręce, dłonie skierowane do ciała. Trzymaj proste plecy i napnij brzuch. Unieś ramiona na boki, aż będą równoległe do podłogi, utrzymując lekkie ugięcie w łokciach. Zatrzymaj się na chwilę w górnej pozycji, a następnie powoli opuść ramiona do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body. Keep your back straight and engage your core. Raise your arms out to the sides until they are parallel to the floor, keeping a slight bend in your elbows. Pause for a moment at the top, then slowly lower your arms back down to the starting position. Repeat for the desired number of repetitions."
@@ -260,7 +260,7 @@
     "bodyPart": "shoulders",
     "targetMuscle": "delts",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_19.gif",
+    "gifUrl": "/assets/exercises/exercise_19.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/znQUdHY.gif",
     "instructions": "Usiądź na ławce z hantlami w obu dłoniach, opierając je na udach. Unieś hantle do wysokości barków, dłonie skierowane do przodu. Wypchnij hantle do góry, aż ramiona będą całkowicie wyprostowane nad głową. Zatrzymaj się na chwilę na górze, a następnie powoli opuść hantle z powrotem do wysokości barków. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Sit on a bench with a dumbbell in each hand, resting on your thighs. Raise the dumbbells to shoulder height, palms facing forward. Press the dumbbells upward until your arms are fully extended overhead. Pause for a moment at the top, then slowly lower the dumbbells back to shoulder height. Repeat for the desired number of repetitions."
@@ -274,7 +274,7 @@
     "bodyPart": "shoulders",
     "targetMuscle": "delts",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_20.gif",
+    "gifUrl": "/assets/exercises/exercise_20.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/v1qBec9.gif",
     "instructions": "Stań w rozkroku na szerokość barków, trzymając w każdej dłoni hantlę, dłonie skierowane w stronę ciała. Ugnij lekko kolana i pochyl tułów w biodrach, utrzymując proste plecy i napięty brzuch. Unieś ręce na boki, utrzymując lekkie ugięcie w łokciach, aż będą równoległe do podłogi. Zatrzymaj się na chwilę na górze, a następnie powoli opuść ręce z powrotem do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body. Bend your knees slightly and hinge forward at the hips, keeping your back straight and core engaged. Raise your arms out to the sides, keeping a slight bend in your elbows, until they are parallel to the floor. Pause for a moment at the top, then slowly lower your arms back down to the starting position. Repeat for the desired number of repetitions."
@@ -288,7 +288,7 @@
     "bodyPart": "upper arms",
     "targetMuscle": "biceps",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_21.gif",
+    "gifUrl": "/assets/exercises/exercise_21.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/25GPyDY.gif",
     "instructions": "Stań prosto, stopy rozstaw na szerokość barków, i chwyć sztangę chwytem podchwytem, dłonie skierowane do przodu. Trzymaj łokcie blisko tułowia i wydychaj powietrze, uginając ręce i napinając biceps. Unoś sztangę, aż biceps będzie w pełni napięty, a sztanga znajdzie się na wysokości barków. Zatrzymaj się na chwilę w pozycji szczytowej, mocno napinając biceps. Wdychaj powietrze, powoli opuszczając sztangę do pozycji wyjściowej. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing forward. Keep your elbows close to your torso and exhale as you curl the weights while contracting your biceps. Continue to raise the bar until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale as you slowly begin to lower the bar back to the starting position. Repeat for the desired number of repetitions."
@@ -302,7 +302,7 @@
     "bodyPart": "upper arms",
     "targetMuscle": "biceps",
     "equipment": "Hantle",
-    "gifUrl": "assets/exercises/exercise_22.gif",
+    "gifUrl": "/assets/exercises/exercise_22.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/BU15nH4.gif",
     "instructions": "Stań prosto, trzymając hantle w obu dłoniach, dłonie skierowane do przodu, ramiona w pełni wyprostowane. Trzymając ramiona górne nieruchomo, wykonaj wydech i wykonaj uginanie ciężarów, napinając biceps. Kontynuuj unoszenie hantli, aż biceps będzie w pełni napięty, a hantle znajdą się na wysokości barków. Utrzymaj napiętą pozycję przez chwilę, napinając biceps. Wykonaj wdech i powoli zacznij opuszczać hantle z powrotem do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń, zmieniając ramiona.",
     "instructionsEn": "Stand up straight with a dumbbell in each hand, palms facing forward and arms fully extended. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the desired number of repetitions, alternating arms."
@@ -316,7 +316,7 @@
     "bodyPart": "upper arms",
     "targetMuscle": "triceps",
     "equipment": "Wyciąg",
-    "gifUrl": "assets/exercises/exercise_23.gif",
+    "gifUrl": "/assets/exercises/exercise_23.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/3ZflifB.gif",
     "instructions": "Podłącz prostą drążkę do wyciągu górnego. Stań przodem do maszyny, stopy rozstawione na szerokość barków, kolana lekko ugięte. Chwyć drążek nachwytem, dłonie rozstawione na szerokość barków. Trzymaj łokcie blisko boków, a ramiona górne nieruchomo. Wydychaj powietrze i pchnij drążek w dół, aż łokcie będą całkowicie wyprostowane. Zatrzymaj się na moment, a następnie wdychaj powietrze i powoli wróć z drążkiem do pozycji wyjściowej. Powtórz zalecaną liczbę powtórzeń.",
     "instructionsEn": "Attach a straight bar to a high pulley cable machine. Stand facing the machine with your feet shoulder-width apart and a slight bend in your knees. Grasp the bar with an overhand grip, hands shoulder-width apart. Keep your elbows close to your sides and your upper arms stationary. Exhale and push the bar down until your elbows are fully extended. Pause for a moment, then inhale and slowly return the bar to the starting position. Repeat for the desired number of repetitions."
@@ -330,7 +330,7 @@
     "bodyPart": "upper arms",
     "targetMuscle": "triceps",
     "equipment": "Sztanga",
-    "gifUrl": "assets/exercises/exercise_24.gif",
+    "gifUrl": "/assets/exercises/exercise_24.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/iZop9xO.gif",
     "instructions": "Połóż się płasko na ławce, stopy oprzyj płasko na podłodze, a głowę umieść na końcu ławki. Chwyć sztangę chwytem nachwytem, dłonie na szerokość barków, i wyprostuj ręce nad klatką piersiową. Utrzymując ramiona nieruchomo, powoli opuszczaj sztangę w kierunku czoła, uginając łokcie. Zatrzymaj się na chwilę na dole, a następnie wyprostuj ręce z powrotem do pozycji wyjściowej. Powtórz odpowiednią liczbę razy.",
     "instructionsEn": "Lie flat on a bench with your feet flat on the ground and your head at the end of the bench. Hold the barbell with an overhand grip, hands shoulder-width apart, and extend your arms straight up over your chest. Keeping your upper arms stationary, slowly lower the barbell towards your forehead by bending your elbows. Pause for a moment at the bottom, then extend your arms back up to the starting position. Repeat for the desired number of repetitions."
@@ -344,7 +344,7 @@
     "bodyPart": "waist",
     "targetMuscle": "abs",
     "equipment": "Masa ciała",
-    "gifUrl": "assets/exercises/exercise_25.gif",
+    "gifUrl": "/assets/exercises/exercise_25.gif",
     "remoteGifUrl": "https://static.exercisedb.dev/media/5VXmnV5.gif",
     "instructions": "Zacznij, leżąc na boku, z nogami wyprostowanymi i ułożonymi jedna na drugiej. Umieść przedramię na podłodze bezpośrednio pod barkiem, z łokciem zgiętym pod kątem 90 stopni. Napnij mięśnie brzucha i unieś biodra nad podłogę, tworząc prostą linię od głowy do stóp. Przytrzymaj tę pozycję przez zadany czas. Opuść biodra z powrotem na podłogę i powtórz po drugiej stronie.",
     "instructionsEn": "Start by lying on your side with your legs extended and stacked on top of each other. Place your forearm on the ground directly below your shoulder, with your elbow bent at a 90-degree angle. Engage your core and lift your hips off the ground, creating a straight line from your head to your feet. Hold this position for the desired amount of time. Lower your hips back down to the ground and repeat on the other side."

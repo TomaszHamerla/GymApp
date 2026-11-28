@@ -16,6 +16,7 @@ import { MessageService } from 'primeng/api';
 
 import { AuthService, ExerciseService, WorkoutService } from '../../services';
 import { ActiveWorkoutSession, ExerciseResponse } from '../../models';
+import { ExerciseGifComponent } from '../../components/exercise-gif/exercise-gif.component';
 
 interface CategoryOption {
   label: string;
@@ -38,7 +39,8 @@ interface CategoryOption {
     TagModule,
     ProgressSpinnerModule,
     ToastModule,
-    ToolbarModule
+    ToolbarModule,
+    ExerciseGifComponent
   ],
   providers: [MessageService],
   templateUrl: './exercises.component.html',

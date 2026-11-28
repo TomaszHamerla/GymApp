@@ -295,9 +295,10 @@
 
         <!-- COLLAPSIBLE GIF PREVIEW -->
         <div *ngIf="gifVisibilityMap[item.exercise.id]" class="exercise-gif-drawer">
-          <img
+          <app-exercise-gif
             [src]="item.exercise.gifUrl || 'assets/exercises/exercise_' + item.exercise.id + '.gif'"
             [alt]="item.exercise.name"
+            objectFit="contain"
             class="mini-gif-img" />
           <p class="mini-gif-instructions">{{ item.exercise.instructions }}</p>
         </div>
@@ -458,7 +459,7 @@
       [class.already-in]="isExerciseInSession(ex.id)"
       (click)="!isExerciseInSession(ex.id) && addSelectedExercise(ex)">
       
-      <img
+      <app-exercise-gif
         [src]="ex.gifUrl || 'assets/exercises/exercise_' + ex.id + '.gif'"
         [alt]="ex.name"
         class="dialog-ex-thumb" />

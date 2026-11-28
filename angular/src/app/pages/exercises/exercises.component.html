@@ -108,12 +108,10 @@
   <div *ngIf="!loading && filteredExercises.length > 0" class="exercises-grid">
     <article *ngFor="let exercise of filteredExercises" class="exercise-card">
       <div class="card-media" (click)="openDetails(exercise)">
-        <img
+        <app-exercise-gif
           [src]="exercise.gifUrl || 'assets/exercises/exercise_' + exercise.id + '.gif'"
           [alt]="exercise.name"
-          loading="lazy"
-          class="exercise-gif"
-          (error)="onImageError($event, exercise)" />
+          class="exercise-gif" />
         
         <div class="media-tags">
           <span class="muscle-tag" [style.backgroundColor]="getCategoryColor(exercise.category)">
@@ -197,9 +195,11 @@
   <div *ngIf="selectedExerciseForModal" class="dialog-body-custom">
     <!-- GIF DISPLAY -->
     <div class="modal-gif-wrapper">
-      <img
+      <app-exercise-gif
         [src]="selectedExerciseForModal.gifUrl || 'assets/exercises/exercise_' + selectedExerciseForModal.id + '.gif'"
         [alt]="selectedExerciseForModal.name"
+        [autoplay]="true"
+        objectFit="contain"
         class="modal-gif" />
     </div>
 

@@ -22,6 +22,7 @@ import {
   TrainingPlan,
   WorkoutResponse
 } from '../../models';
+import { ExerciseGifComponent } from '../../components/exercise-gif/exercise-gif.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -38,7 +39,8 @@ import {
     ToastModule,
     TagModule,
     ProgressSpinnerModule,
-    DialogModule
+    DialogModule,
+    ExerciseGifComponent
   ],
   providers: [MessageService],
   templateUrl: './dashboard.component.html',

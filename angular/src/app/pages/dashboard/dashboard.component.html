@@ -1,129 +1,408 @@
 <p-toast position="bottom-center" />
 
-<p-toolbar styleClass="dashboard-toolbar">
+<!-- HEADER TOOLBAR -->
+<p-toolbar styleClass="app-header-toolbar">
   <div class="p-toolbar-group-start">
-    <i class="pi pi-bolt brand-icon"></i>
-    <span class="app-title">GymTrack</span>
+    <a routerLink="/dashboard" class="brand-link">
+      <div class="brand-badge">
+        <i class="pi pi-bolt"></i>
+      </div>
+      <span class="app-title">GymTrack</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active-link" class="nav-item active-link">
+        <i class="pi pi-home"></i>
+        <span>Pulpit</span>
+      </a>
+      <a routerLink="/exercises" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-book"></i>
+        <span>Baza ćwiczeń</span>
+      </a>
+      <a routerLink="/workout" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-play"></i>
+        <span>Trening</span>
+        <span *ngIf="activeWorkout" class="active-badge-dot"></span>
+      </a>
+    </nav>
   </div>
+
   <div class="p-toolbar-group-end">
+    <div *ngIf="activeWorkout" class="active-workout-pill" routerLink="/workout">
+      <span class="pulse-indicator"></span>
+      <span class="pill-text">Wróć do treningu</span>
+    </div>
     <p-button
       label="Wyloguj"
       icon="pi pi-sign-out"
       severity="secondary"
       [outlined]="true"
+      size="small"
       (onClick)="logout()" />
   </div>
 </p-toolbar>
 
-<div class="dashboard-container">
-  <div class="dashboard-grid">
-    <!-- ADD WORKOUT CARD -->
-    <p-card header="Dodaj nowy trening" subheader="Zarejestruj wykonaną serię ćwiczeń" styleClass="card-workout">
-      <div class="form-container">
-        <div class="form-field">
-          <label for="exercise-select" class="form-label">Ćwiczenie</label>
-          <p-dropdown
-            id="exercise-select"
-            [options]="exercises"
-            [(ngModel)]="selectedExerciseId"
-            optionLabel="name"
-            optionValue="id"
-            placeholder="Wybierz ćwiczenie"
-            styleClass="w-full" />
-        </div>
+<!-- MAIN CONTAINER -->
+<div class="dashboard-page-container">
 
-        <div class="form-row">
-          <div class="form-field">
-            <label for="sets-input" class="form-label">Serie (sets)</label>
-            <p-inputNumber
-              id="sets-input"
-              [(ngModel)]="sets"
-              [min]="1"
-              [max]="50"
-              [showButtons]="true"
-              styleClass="w-full"
-              inputStyleClass="w-full" />
-          </div>
-
-          <div class="form-field">
-            <label for="reps-input" class="form-label">Powtórzenia (reps)</label>
-            <p-inputNumber
-              id="reps-input"
-              [(ngModel)]="reps"
-              [min]="1"
-              [max]="200"
-              [showButtons]="true"
-              styleClass="w-full"
-              inputStyleClass="w-full" />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="weight-input" class="form-label">Ciężar (kg)</label>
-          <p-inputNumber
-            id="weight-input"
-            [(ngModel)]="weight"
-            [min]="0"
-            [max]="1000"
-            [step]="2.5"
-            [minFractionDigits]="0"
-            [maxFractionDigits]="1"
-            suffix=" kg"
-            [showButtons]="true"
-            styleClass="w-full"
-            inputStyleClass="w-full" />
-        </div>
-
-        <p-button
-          label="Zapisz trening"
-          icon="pi pi-check"
-          (onClick)="onSaveWorkout()"
-          [loading]="savingWorkout"
-          styleClass="w-full"
-          severity="primary" />
+  <!-- ACTIVE WORKOUT ALERT BANNER (IF IN PROGRESS) -->
+  <aside *ngIf="activeWorkout" class="active-session-banner" routerLink="/workout">
+    <div class="banner-left">
+      <span class="banner-live-badge"><i class="pi pi-spin pi-spinner"></i> SESJA W TOKU</span>
+      <div class="banner-info">
+        <h4>{{ activeWorkout.name }}</h4>
+        <p>Masz otwarty trening z {{ activeWorkout.items.length }} ćwiczeniami. Kliknij, aby kontynuować serię!</p>
       </div>
-    </p-card>
+    </div>
+    <button type="button" class="banner-cta-btn">
+      Przejdź do treningu <i class="pi pi-arrow-right"></i>
+    </button>
+  </aside>
 
-    <!-- LATEST WORKOUT CARD -->
-    <p-card header="Ostatni trening" subheader="Podsumowanie ostatniej aktywności" styleClass="card-latest">
-      <div *ngIf="loadingData" class="center-content">
-        <p-progressSpinner styleClass="w-4rem h-4rem" strokeWidth="4" />
+  <!-- HERO SECTION -->
+  <section class="dashboard-hero">
+    <div class="hero-left">
+      <span class="greeting-badge">Panel Użytkownika</span>
+      <h1 class="hero-title">Witaj na treningu! 💪</h1>
+      <p class="hero-subtext">
+        Monitoruj swoje postępy siłowe, odkrywaj prawidłową technikę w bazie 25 ćwiczeń i realizuj gotowe plany treningowe.
+      </p>
+    </div>
+
+    <!-- PRIMARY QUICK ACTIONS -->
+    <div class="hero-action-tiles">
+      <div class="action-tile tile-workout" (click)="startNewWorkout()">
+        <div class="tile-icon">
+          <i class="pi pi-play"></i>
+        </div>
+        <div class="tile-content">
+          <h3>Nowy Trening</h3>
+          <p>Wystartuj sesję z timerem odpoczynku i rejestracją serii</p>
+        </div>
+        <span class="tile-arrow"><i class="pi pi-chevron-right"></i></span>
       </div>
 
-      <div *ngIf="!loadingData && latestWorkout" class="latest-workout-details">
-        <div class="exercise-badge">
-          <i class="pi pi-bookmark"></i>
-          <h3>{{ latestWorkout.exercise.name }}</h3>
+      <a routerLink="/exercises" class="action-tile tile-exercises">
+        <div class="tile-icon alt-blue">
+          <i class="pi pi-book"></i>
         </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-value">{{ latestWorkout.sets }}</span>
-            <span class="stat-label">Serie</span>
-          </div>
-
-          <div class="stat-box">
-            <span class="stat-value">{{ latestWorkout.reps }}</span>
-            <span class="stat-label">Powtórzenia</span>
-          </div>
-
-          <div class="stat-box highlight">
-            <span class="stat-value">{{ latestWorkout.weight }} kg</span>
-            <span class="stat-label">Ciężar</span>
-          </div>
+        <div class="tile-content">
+          <h3>Baza 25 Ćwiczeń</h3>
+          <p>Przeglądaj animacje GIF, technikę i zaangażowane mięśnie</p>
         </div>
+        <span class="tile-arrow"><i class="pi pi-chevron-right"></i></span>
+      </a>
 
-        <div class="date-footer" *ngIf="latestWorkout.createdAt">
-          <i class="pi pi-calendar"></i>
-          <span>Data: {{ latestWorkout.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+      <div class="action-tile tile-plans" (click)="startPlanWorkout(plans[0])">
+        <div class="tile-icon alt-emerald">
+          <i class="pi pi-sliders-h"></i>
         </div>
+        <div class="tile-content">
+          <h3>Szybki start: FBW</h3>
+          <p>Klasyczny zestaw ogólnorozwojowy na całe ciało</p>
+        </div>
+        <span class="tile-arrow"><i class="pi pi-chevron-right"></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- USER OVERVIEW STATS CARDS -->
+  <section class="stats-overview-grid">
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-purple">
+        <i class="pi pi-history"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Wykonane serie</span>
+        <span class="stat-value">{{ totalWorkouts }}</span>
+        <span class="stat-sub">Zarejestrowane w bazie</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-emerald">
+        <i class="pi pi-chart-line"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Przerzucony tonaż</span>
+        <span class="stat-value">{{ totalVolume | number }} kg</span>
+        <span class="stat-sub">Łączna objętość treningowa</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-amber">
+        <i class="pi pi-star"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Najczęstsze ćwiczenie</span>
+        <span class="stat-value text-truncate">{{ favoriteExercise }}</span>
+        <span class="stat-sub">Twój priorytet</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrap icon-blue">
+        <i class="pi pi-calendar"></i>
+      </div>
+      <div class="stat-details">
+        <span class="stat-label">Ostatni trening</span>
+        <span class="stat-value" *ngIf="lastWorkoutDate">{{ lastWorkoutDate | date:'dd.MM.yyyy HH:mm' }}</span>
+        <span class="stat-value" *ngIf="!lastWorkoutDate">Brak</span>
+        <span class="stat-sub" *ngIf="lastWorkoutDate">Czas ostatniej aktywności</span>
+        <span class="stat-sub" *ngIf="!lastWorkoutDate">Zrób swój pierwszy trening</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKOUT HISTORY SECTION -->
+  <section class="history-section">
+    <div class="section-header-bar">
+      <div>
+        <h2 class="section-title">Historia ostatnich treningów</h2>
+        <p class="section-subtitle">Przeglądaj wykonane serie, podniesione ciężary i powtórzenia</p>
       </div>
 
-      <div *ngIf="!loadingData && noLatestWorkout" class="empty-state">
-        <i class="pi pi-info-circle empty-icon"></i>
-        <p>Brak zapisanych treningów.</p>
-        <small>Dodaj swój pierwszy trening za pomocą formularza po lewej stronie!</small>
+      <div class="history-actions-row">
+        <!-- Quick search -->
+        <div class="history-search-input" *ngIf="workoutsHistory.length > 0">
+          <i class="pi pi-search"></i>
+          <input
+            type="text"
+            pInputText
+            [(ngModel)]="historySearchQuery"
+            (input)="filterHistory()"
+            placeholder="Szukaj w historii..." />
+        </div>
+
+        <button type="button" class="quick-log-btn" (click)="openQuickAddModal()">
+          <i class="pi pi-plus"></i> Szybki wpis
+        </button>
       </div>
-    </p-card>
-  </div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div *ngIf="loading" class="center-content-spinner">
+      <p-progressSpinner strokeWidth="4" />
+      <p>Pobieranie historii treningów...</p>
+    </div>
+
+    <!-- STATE A: WORKOUTS EXIST -->
+    <div *ngIf="!loading && workoutsHistory.length > 0" class="history-container">
+      <div *ngIf="filteredHistory.length > 0" class="history-cards-grid">
+        <article *ngFor="let workout of filteredHistory" class="history-card">
+          <div class="card-left-media">
+            <img
+              [src]="workout.exercise.gifUrl || 'assets/exercises/exercise_' + workout.exercise.id + '.gif'"
+              [alt]="workout.exercise.name"
+              class="history-thumb"
+              (error)="onImageError($event, workout)" />
+          </div>
+
+          <div class="card-main-info">
+            <div class="title-meta-row">
+              <span class="history-category-badge" [style.backgroundColor]="getCategoryColor(workout.exercise.category)">
+                {{ workout.exercise.category || 'Ćwiczenie' }}
+              </span>
+              <span class="history-date">
+                <i class="pi pi-calendar"></i> {{ workout.createdAt | date:'dd.MM.yyyy HH:mm' }}
+              </span>
+            </div>
+
+            <h3 class="history-exercise-name">{{ workout.exercise.name }}</h3>
+
+            <div class="stats-pills-row">
+              <div class="pill-metric">
+                <span class="m-val">{{ workout.sets }}</span>
+                <span class="m-lbl">Serie</span>
+              </div>
+              <div class="pill-metric">
+                <span class="m-val">{{ workout.reps }}</span>
+                <span class="m-lbl">Powtórzenia</span>
+              </div>
+              <div class="pill-metric highlight">
+                <span class="m-val">{{ workout.weight }} kg</span>
+                <span class="m-lbl">Ciężar</span>
+              </div>
+              <div class="pill-metric volume">
+                <span class="m-val">{{ (workout.sets * workout.reps * workout.weight) | number }} kg</span>
+                <span class="m-lbl">Tonaż</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="delete-workout-btn"
+            title="Usuń ten wpis"
+            (click)="deleteHistoryEntry(workout, $event)">
+            <i class="pi pi-trash"></i>
+          </button>
+        </article>
+      </div>
+
+      <!-- FILTER NO RESULTS -->
+      <div *ngIf="filteredHistory.length === 0" class="no-filter-results">
+        <p>Brak wpisów spełniających wyszukiwanie "{{ historySearchQuery }}".</p>
+      </div>
+    </div>
+
+    <!-- STATE B: NO WORKOUTS (EMPTY STATE AS REQUESTED) -->
+    <div *ngIf="!loading && workoutsHistory.length === 0" class="empty-history-card">
+      <div class="empty-illustration-badge">
+        <i class="pi pi-bolt"></i>
+      </div>
+      <h3 class="empty-title">Brak historii treningów</h3>
+      <p class="empty-text">
+        Nie zarejestrowałeś jeszcze żadnego treningu. Rozpocznij swój pierwszy trening z timerem odpoczynku
+        lub wybierz gotowy plan treningowy poniżej!
+      </p>
+      <div class="empty-actions">
+        <button type="button" class="empty-cta-btn" (click)="startNewWorkout()">
+          <i class="pi pi-play"></i>
+          Rozpocznij pierwszy trening
+        </button>
+        <a routerLink="/exercises" class="empty-secondary-btn">
+          <i class="pi pi-book"></i>
+          Poznaj bazę ćwiczeń
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- READY TRAINING PLANS SECTION -->
+  <section class="landing-plans-section">
+    <div class="section-header-bar">
+      <div>
+        <h2 class="section-title">Gotowe plany treningowe</h2>
+        <p class="section-subtitle">Wybierz sprawdzony zestaw ćwiczeń i zacznij jednym kliknięciem</p>
+      </div>
+    </div>
+
+    <div class="plans-horizontal-grid">
+      <article *ngFor="let plan of plans" class="landing-plan-card">
+        <div class="plan-header" [style.borderTopColor]="plan.badgeColor">
+          <div class="plan-badge-row">
+            <span class="plan-level-tag">{{ plan.level }}</span>
+            <span class="plan-time-tag"><i class="pi pi-clock"></i> ~{{ plan.estimatedMinutes }}m</span>
+          </div>
+          <h3 class="plan-name">{{ plan.name }}</h3>
+          <p class="plan-desc">{{ plan.tagline }}</p>
+        </div>
+
+        <div class="plan-exercises-chips">
+          <span *ngFor="let ex of plan.exerciseNames" class="ex-mini-chip">
+            {{ ex }}
+          </span>
+        </div>
+
+        <div class="plan-card-action">
+          <button
+            type="button"
+            class="start-plan-cta"
+            [style.backgroundColor]="plan.badgeColor"
+            (click)="startPlanWorkout(plan)">
+            <i class="pi pi-play"></i>
+            Wystartuj ten trening
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
 </div>
+
+<!-- QUICK ADD WORKOUT DIALOG -->
+<p-dialog
+  [(visible)]="displayQuickAddDialog"
+  [modal]="true"
+  [dismissableMask]="true"
+  [style]="{ width: '92vw', maxWidth: '480px' }"
+  header="Szybki wpis treningowy">
+  
+  <div class="quick-form-body">
+    <div class="quick-field">
+      <label for="q-exercise" class="field-label">Wybierz ćwiczenie:</label>
+      <p-dropdown
+        id="q-exercise"
+        [options]="exercises"
+        [(ngModel)]="quickExerciseId"
+        optionLabel="name"
+        optionValue="id"
+        [filter]="true"
+        filterBy="name"
+        placeholder="Wybierz ćwiczenie"
+        styleClass="w-full" />
+    </div>
+
+    <div class="quick-row">
+      <div class="quick-field">
+        <label for="q-sets" class="field-label">Liczba serii:</label>
+        <p-inputNumber
+          id="q-sets"
+          [(ngModel)]="quickSets"
+          [min]="1"
+          [max]="50"
+          [showButtons]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full" />
+      </div>
+
+      <div class="quick-field">
+        <label for="q-reps" class="field-label">Powtórzenia:</label>
+        <p-inputNumber
+          id="q-reps"
+          [(ngModel)]="quickReps"
+          [min]="1"
+          [max]="200"
+          [showButtons]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full" />
+      </div>
+    </div>
+
+    <div class="quick-field">
+      <label for="q-weight" class="field-label">Ciężar (kg):</label>
+      <p-inputNumber
+        id="q-weight"
+        [(ngModel)]="quickWeight"
+        [min]="0"
+        [max]="1000"
+        [step]="2.5"
+        suffix=" kg"
+        [showButtons]="true"
+        styleClass="w-full"
+        inputStyleClass="w-full" />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button
+      label="Anuluj"
+      severity="secondary"
+      [text]="true"
+      (onClick)="displayQuickAddDialog = false" />
+    <p-button
+      label="Zapisz do historii"
+      icon="pi pi-check"
+      [loading]="savingQuickWorkout"
+      (onClick)="saveQuickWorkout()" />
+  </ng-template>
+</p-dialog>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom-nav">
+  <a routerLink="/dashboard" routerLinkActive="active" class="bottom-nav-item active">
+    <i class="pi pi-home"></i>
+    <span>Pulpit</span>
+  </a>
+  <a routerLink="/exercises" routerLinkActive="active" class="bottom-nav-item">
+    <i class="pi pi-book"></i>
+    <span>Ćwiczenia</span>
+  </a>
+  <a routerLink="/workout" routerLinkActive="active" class="bottom-nav-item highlight-btn">
+    <div class="workout-fab-circle">
+      <i class="pi pi-play"></i>
+    </div>
+    <span>Trening</span>
+  </a>
+</nav>

@@ -1,0 +1,262 @@
+<p-toast position="bottom-center" />
+
+<!-- TOP NAVIGATION TOOLBAR -->
+<p-toolbar styleClass="app-header-toolbar">
+  <div class="p-toolbar-group-start">
+    <a routerLink="/dashboard" class="brand-link">
+      <div class="brand-badge">
+        <i class="pi pi-bolt"></i>
+      </div>
+      <span class="app-title">GymTrack</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-home"></i>
+        <span>Pulpit</span>
+      </a>
+      <a routerLink="/exercises" routerLinkActive="active-link" class="nav-item active-link">
+        <i class="pi pi-book"></i>
+        <span>Baza ćwiczeń</span>
+      </a>
+      <a routerLink="/workout" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-play"></i>
+        <span>Trening</span>
+        <span *ngIf="activeWorkout" class="active-badge-dot"></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="p-toolbar-group-end">
+    <div *ngIf="activeWorkout" class="active-workout-pill" routerLink="/workout">
+      <span class="pulse-indicator"></span>
+      <span class="pill-text">Trwa trening</span>
+    </div>
+    <p-button
+      label="Wyloguj"
+      icon="pi pi-sign-out"
+      severity="secondary"
+      [outlined]="true"
+      size="small"
+      (onClick)="logout()" />
+  </div>
+</p-toolbar>
+
+<!-- MAIN CONTAINER -->
+<div class="page-container">
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="header-content">
+      <span class="eyebrow">Atlas Treningowy</span>
+      <h1 class="page-heading">Baza 25 kluczowych ćwiczeń</h1>
+      <p class="page-description">
+        Poznaj prawidłową technikę, animacje GIF oraz instrukcje krok po kroku dla najważniejszych ćwiczeń siłowych.
+      </p>
+    </div>
+
+    <!-- SEARCH & FILTER BAR -->
+    <div class="search-filter-card">
+      <div class="search-input-wrapper">
+        <i class="pi pi-search search-icon"></i>
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="searchQuery"
+          (input)="applyFilter()"
+          placeholder="Szukaj ćwiczenia (np. wyciskanie, przysiad, hantle)..."
+          class="search-input" />
+        <button *ngIf="searchQuery" (click)="searchQuery = ''; applyFilter()" class="clear-btn">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <div class="filter-controls">
+        <div class="equipment-select">
+          <span class="filter-label">Sprzęt:</span>
+          <p-dropdown
+            [options]="equipmentOptions"
+            [(ngModel)]="selectedEquipment"
+            (onChange)="applyFilter()"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Wybierz sprzęt"
+            styleClass="equipment-dropdown" />
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY CHIPS -->
+    <div class="category-chips-scroll">
+      <button
+        *ngFor="let cat of categories"
+        type="button"
+        class="chip-button"
+        [class.active]="selectedCategory === cat.value"
+        (click)="onCategorySelect(cat.value)">
+        <span>{{ cat.label }}</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LOADING SPINNER -->
+  <div *ngIf="loading" class="center-spinner">
+    <p-progressSpinner strokeWidth="4" />
+    <p>Ładowanie bazy ćwiczeń...</p>
+  </div>
+
+  <!-- EXERCISES GRID -->
+  <div *ngIf="!loading && filteredExercises.length > 0" class="exercises-grid">
+    <article *ngFor="let exercise of filteredExercises" class="exercise-card">
+      <div class="card-media" (click)="openDetails(exercise)">
+        <img
+          [src]="exercise.gifUrl || 'assets/exercises/exercise_' + exercise.id + '.gif'"
+          [alt]="exercise.name"
+          loading="lazy"
+          class="exercise-gif"
+          (error)="onImageError($event, exercise)" />
+        
+        <div class="media-tags">
+          <span class="muscle-tag" [style.backgroundColor]="getCategoryColor(exercise.category)">
+            {{ exercise.category || 'Ogólne' }}
+          </span>
+          <span class="equipment-tag">
+            <i class="pi pi-wrench"></i> {{ exercise.equipment || 'Sprzęt' }}
+          </span>
+        </div>
+
+        <div class="play-overlay">
+          <i class="pi pi-eye"></i>
+          <span>Zobacz technikę</span>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <h3 class="exercise-title" (click)="openDetails(exercise)">{{ exercise.name }}</h3>
+        <span *ngIf="exercise.nameEn" class="exercise-en-title">{{ exercise.nameEn }}</span>
+
+        <p class="exercise-instruction-preview">
+          {{ exercise.instructions | slice:0:110 }}{{ exercise.instructions && exercise.instructions.length > 110 ? '...' : '' }}
+        </p>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="details-btn"
+            (click)="openDetails(exercise)">
+            <i class="pi pi-info-circle"></i>
+            Technika
+          </button>
+
+          <button
+            type="button"
+            class="train-btn"
+            (click)="startWorkoutWithExercise(exercise)">
+            <i class="pi pi-plus"></i>
+            {{ activeWorkout ? 'Dodaj do serii' : 'Trenuj' }}
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- EMPTY RESULTS STATE -->
+  <div *ngIf="!loading && filteredExercises.length === 0" class="empty-results-card">
+    <i class="pi pi-search-minus empty-icon"></i>
+    <h3>Nie znaleziono ćwiczeń</h3>
+    <p>Brak ćwiczeń spełniających kryteria "{{ searchQuery }}" w wybranej kategorii.</p>
+    <p-button
+      label="Wyczyść filtry"
+      icon="pi pi-filter-slash"
+      [outlined]="true"
+      (onClick)="searchQuery = ''; selectedCategory = 'Wszystkie'; selectedEquipment = 'Wszystkie'; applyFilter()" />
+  </div>
+</div>
+
+<!-- EXERCISE DETAILS MODAL -->
+<p-dialog
+  [(visible)]="displayDetailsModal"
+  [modal]="true"
+  [dismissableMask]="true"
+  [resizable]="false"
+  [draggable]="false"
+  [style]="{ width: '92vw', maxWidth: '640px' }"
+  styleClass="exercise-details-dialog"
+  (onHide)="closeDetails()">
+  
+  <ng-template pTemplate="header">
+    <div class="dialog-header-custom" *ngIf="selectedExerciseForModal">
+      <div>
+        <h2 class="dialog-title">{{ selectedExerciseForModal.name }}</h2>
+        <span class="dialog-subtitle" *ngIf="selectedExerciseForModal.nameEn">
+          {{ selectedExerciseForModal.nameEn }}
+        </span>
+      </div>
+    </div>
+  </ng-template>
+
+  <div *ngIf="selectedExerciseForModal" class="dialog-body-custom">
+    <!-- GIF DISPLAY -->
+    <div class="modal-gif-wrapper">
+      <img
+        [src]="selectedExerciseForModal.gifUrl || 'assets/exercises/exercise_' + selectedExerciseForModal.id + '.gif'"
+        [alt]="selectedExerciseForModal.name"
+        class="modal-gif" />
+    </div>
+
+    <!-- BADGES -->
+    <div class="modal-badges-row">
+      <div class="info-pill">
+        <span class="info-pill-label">Partia docelowa</span>
+        <span class="info-pill-value">{{ selectedExerciseForModal.category || 'Ogólne' }}</span>
+      </div>
+      <div class="info-pill">
+        <span class="info-pill-label">Wymagany sprzęt</span>
+        <span class="info-pill-value">{{ selectedExerciseForModal.equipment || 'Dowolny' }}</span>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="modal-instructions-section">
+      <h4 class="section-heading">
+        <i class="pi pi-list-check"></i>
+        Instrukcja wykonania krok po kroku
+      </h4>
+      <p class="instructions-text">
+        {{ selectedExerciseForModal.instructions }}
+      </p>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="dialog-footer-custom" *ngIf="selectedExerciseForModal">
+      <p-button
+        label="Zamknij"
+        severity="secondary"
+        [text]="true"
+        (onClick)="closeDetails()" />
+      <p-button
+        [label]="activeWorkout ? 'Dodaj do trwającego treningu' : 'Rozpocznij z tym ćwiczeniem'"
+        icon="pi pi-bolt"
+        severity="primary"
+        (onClick)="startWorkoutWithExercise(selectedExerciseForModal); closeDetails()" />
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- MOBILE BOTTOM NAV BAR -->
+<nav class="mobile-bottom-nav">
+  <a routerLink="/dashboard" routerLinkActive="active" class="bottom-nav-item">
+    <i class="pi pi-home"></i>
+    <span>Pulpit</span>
+  </a>
+  <a routerLink="/exercises" routerLinkActive="active" class="bottom-nav-item active">
+    <i class="pi pi-book"></i>
+    <span>Ćwiczenia</span>
+  </a>
+  <a routerLink="/workout" routerLinkActive="active" class="bottom-nav-item highlight-btn">
+    <div class="workout-fab-circle">
+      <i class="pi pi-play"></i>
+    </div>
+    <span>Trening</span>
+  </a>
+</nav>

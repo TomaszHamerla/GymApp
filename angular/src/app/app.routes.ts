@@ -25,6 +25,18 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'exercises',
+    loadComponent: () =>
+      import('./pages/exercises/exercises.component').then(m => m.ExercisesComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'workout',
+    loadComponent: () =>
+      import('./pages/workout/workout.component').then(m => m.WorkoutComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: '',
     redirectTo: 'auth',
     pathMatch: 'full'

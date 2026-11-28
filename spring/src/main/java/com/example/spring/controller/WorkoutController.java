@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/workouts")
 @RequiredArgsConstructor
@@ -35,17 +37,42 @@ public class WorkoutController {
         return ResponseEntity.ok(workoutService.addWorkout(request));
     }
 
+    @PostMapping("/batch")
+    @Operation(
+            summary = "Zapis całej sesji treningowej (wiele ćwiczeń)",
+            description = "Zapisuje listę serii/ćwiczeń z zakończonej sesji treningowej."
+    )
+    public ResponseEntity<List<WorkoutResponse>> addWorkoutsBatch(@RequestBody List<WorkoutRequest> requests) {
+        return ResponseEntity.ok(workoutService.addWorkouts(requests));
+    }
+
+    @GetMapping
+    @Operation(
+            summary = "Pobranie pełnej historii treningów użytkownika",
+            description = "Zwraca wszystkie wykonane treningi zalogowanego użytkownika posortowane malejąco według daty."
+    )
+    public ResponseEntity<List<WorkoutResponse>> getAllWorkouts() {
+        return ResponseEntity.ok(workoutService.getUserWorkouts());
+    }
+
     @GetMapping("/latest")
     @Operation(
             summary = "Pobranie ostatniego wykonanego treningu",
-            description = "Zwraca szczegóły ostatnio zarejestrowanego treningu dla aktualnie uwierzytelnionego użytkownika na podstawie daty wpisu. Dane te wykorzystywane są na pulpicie aplikacji do wyświetlenia podsumowania ostatniej aktywności fizycznej. Jeśli użytkownik nie ma jeszcze zapisanych żadnych treningów, zwracana jest pusta odpowiedź lub odpowiedni błąd."
+            description = "Zwraca szczegóły ostatnio zarejestrowanego treningu dla aktualnie uwierzytelnionego użytkownika na podstawie daty wpisu. Jeśli brak, zwraca 204 No Content."
     )
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Pomyślnie zwrócono ostatni trening użytkownika."),
-            @ApiResponse(responseCode = "404", description = "Użytkownik nie posiada jeszcze żadnych zarejestrowanych treningów."),
-            @ApiResponse(responseCode = "401", description = "Brak autoryzacji – użytkownik nie jest zalogowany.")
-    })
     public ResponseEntity<WorkoutResponse> getLatestWorkout() {
-        return ResponseEntity.ok(workoutService.getLatestWorkout());
+        return workoutService.getLatestWorkout()
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(
+            summary = "Usunięcie wpisu treningowego",
+            description = "Usuwa pojedynczy wpis treningowy o podanym identyfikatorze."
+    )
+    public ResponseEntity<Void> deleteWorkout(@PathVariable Long id) {
+        workoutService.deleteWorkout(id);
+        return ResponseEntity.noContent().build();
     }
 }

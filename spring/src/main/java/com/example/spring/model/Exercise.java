@@ -17,4 +17,22 @@ public class Exercise {
 
     @Column(unique = true, nullable = false)
     private String name;
+
+    @Column
+    private String nameEn;
+
+    @Column
+    private String category;
+
+    @Column
+    private String muscleGroup;
+
+    @Column
+    private String equipment;
+
+    @Column
+    private String gifUrl;
+
+    @Column(columnDefinition = "TEXT")
+    private String instructions;
 }

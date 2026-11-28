@@ -15,3 +15,33 @@ export interface WorkoutResponse {
   weight: number;
   createdAt: string;
 }
+
+export interface WorkoutSet {
+  setNumber: number;
+  weight: number;
+  reps: number;
+  completed: boolean;
+}
+
+export interface WorkoutExerciseItem {
+  exercise: ExerciseResponse;
+  sets: WorkoutSet[];
+}
+
+export interface ActiveWorkoutSession {
+  name: string;
+  planId?: string;
+  startTime: number;
+  items: WorkoutExerciseItem[];
+}
+
+export interface TrainingPlan {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  level: string;
+  badgeColor: string;
+  estimatedMinutes: number;
+  exerciseNames: string[];
+}

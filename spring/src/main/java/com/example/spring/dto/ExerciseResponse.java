@@ -12,4 +12,10 @@ import lombok.NoArgsConstructor;
 public class ExerciseResponse {
     private Long id;
     private String name;
+    private String nameEn;
+    private String category;
+    private String muscleGroup;
+    private String equipment;
+    private String gifUrl;
+    private String instructions;
 }

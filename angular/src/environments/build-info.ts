@@ -1,6 +1,6 @@
-﻿// Plik generowany automatycznie przed budowaniem aplikacji
+// Plik generowany automatycznie przed budowaniem aplikacji
 export const buildInfo = {
-  buildDate: 'dev',
-  buildTimestamp: 0,
-  gitCommit: 'dev'
+  "buildDate": "28.11.2026, 10:09:28",
+  "buildTimestamp": 1795856968322,
+  "gitCommit": "11d2344"
 };

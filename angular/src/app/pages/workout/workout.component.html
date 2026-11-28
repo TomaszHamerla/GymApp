@@ -1,0 +1,559 @@
+<p-toast position="bottom-center" />
+
+<!-- APP HEADER TOOLBAR -->
+<p-toolbar styleClass="app-header-toolbar">
+  <div class="p-toolbar-group-start">
+    <a routerLink="/dashboard" class="brand-link">
+      <div class="brand-badge">
+        <i class="pi pi-bolt"></i>
+      </div>
+      <span class="app-title">GymTrack</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-home"></i>
+        <span>Pulpit</span>
+      </a>
+      <a routerLink="/exercises" routerLinkActive="active-link" class="nav-item">
+        <i class="pi pi-book"></i>
+        <span>Baza ćwiczeń</span>
+      </a>
+      <a routerLink="/workout" routerLinkActive="active-link" class="nav-item active-link">
+        <i class="pi pi-play"></i>
+        <span>Trening</span>
+        <span *ngIf="activeSession" class="active-badge-dot"></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="p-toolbar-group-end">
+    <div *ngIf="activeSession" class="header-live-stats">
+      <div class="live-pill time-pill">
+        <i class="pi pi-clock"></i>
+        <span>{{ getFormattedDuration() }}</span>
+      </div>
+      <div class="live-pill volume-pill">
+        <i class="pi pi-chart-line"></i>
+        <span>{{ getTotalVolume() }} kg</span>
+      </div>
+    </div>
+    <p-button
+      label="Wyloguj"
+      icon="pi pi-sign-out"
+      severity="secondary"
+      [outlined]="true"
+      size="small"
+      (onClick)="logout()" />
+  </div>
+</p-toolbar>
+
+<!-- WORKOUT REST TIMER (INTUITIVE STICKY BAR) -->
+<aside *ngIf="activeSession" class="rest-timer-bar" [class.pulse-glow]="timerCompletedPulse">
+  <div class="timer-container">
+    <div class="timer-display-group">
+      <div class="timer-circle-wrap">
+        <i class="pi pi-stopwatch timer-icon" [class.running]="restTimerRunning"></i>
+        <span class="timer-countdown">{{ getFormattedRestTime() }}</span>
+      </div>
+      <span class="timer-label">
+        {{ restTimerRunning ? 'Czas na przerwę' : (restTimeRemaining > 0 ? 'Pauza' : 'Stoper odpoczynku') }}
+      </span>
+    </div>
+
+    <!-- PRESET PILLS -->
+    <div class="timer-presets">
+      <button
+        type="button"
+        class="preset-btn"
+        [class.selected]="restTimerDuration === 30"
+        (click)="startRestTimer(30)">
+        30s
+      </button>
+      <button
+        type="button"
+        class="preset-btn"
+        [class.selected]="restTimerDuration === 60"
+        (click)="startRestTimer(60)">
+        60s
+      </button>
+      <button
+        type="button"
+        class="preset-btn"
+        [class.selected]="restTimerDuration === 90"
+        (click)="startRestTimer(90)">
+        90s
+      </button>
+      <button
+        type="button"
+        class="preset-btn"
+        [class.selected]="restTimerDuration === 120"
+        (click)="startRestTimer(120)">
+        2 min
+      </button>
+    </div>
+
+    <!-- TIMER ACTION CONTROLS -->
+    <div class="timer-actions">
+      <button
+        type="button"
+        class="action-btn"
+        title="Dodaj 15 sekund"
+        (click)="addTimerSeconds(15)">
+        +15s
+      </button>
+
+      <button
+        type="button"
+        class="action-btn play-pause-btn"
+        [class.is-running]="restTimerRunning"
+        (click)="togglePauseRestTimer()"
+        [title]="restTimerRunning ? 'Zatrzymaj' : 'Start'">
+        <i [class]="restTimerRunning ? 'pi pi-pause' : 'pi pi-play'"></i>
+      </button>
+
+      <button
+        type="button"
+        class="action-btn"
+        title="Zresetuj stoper"
+        (click)="resetRestTimer()">
+        <i class="pi pi-refresh"></i>
+      </button>
+    </div>
+
+    <!-- AUTOSTART TOGGLE -->
+    <div class="autostart-toggle" title="Automatycznie uruchamia przerwę po zaliczeniu serii">
+      <input
+        type="checkbox"
+        id="autostart-chk"
+        [(ngModel)]="autoStartTimerOnSetComplete" />
+      <label for="autostart-chk">Auto-start po serii</label>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="page-container">
+
+  <!-- ================= STATE 1: NO ACTIVE WORKOUT ================= -->
+  <section *ngIf="!activeSession" class="workout-launcher-view">
+    <div class="launcher-hero">
+      <span class="hero-badge">Gotowy do działania?</span>
+      <h1 class="hero-title">Wybierz sposób rozpoczęcia treningu</h1>
+      <p class="hero-subtitle">
+        Możesz wystartować z czystym arkuszem treningowym lub wybrać jeden ze sprawdzonych planów siłowych.
+      </p>
+
+      <div class="quick-start-row">
+        <button type="button" class="empty-start-card" (click)="startEmptyWorkout()">
+          <div class="icon-circle">
+            <i class="pi pi-plus"></i>
+          </div>
+          <div class="card-text">
+            <h3>Rozpocznij pusty trening</h3>
+            <p>Skomponuj własną sesję dodając dowolne ćwiczenia w trakcie treningu.</p>
+          </div>
+          <i class="pi pi-arrow-right arrow-icon"></i>
+        </button>
+
+        <a routerLink="/exercises" class="browse-exercises-card">
+          <div class="icon-circle alt">
+            <i class="pi pi-book"></i>
+          </div>
+          <div class="card-text">
+            <h3>Przejrzyj bazę 25 ćwiczeń</h3>
+            <p>Zobacz technikę wykonania i gify zanim wejdziesz na salę.</p>
+          </div>
+          <i class="pi pi-arrow-right arrow-icon"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- PRE-MADE TRAINING PLANS -->
+    <div class="plans-section">
+      <div class="section-title-wrap">
+        <h2>Gotowe plany treningowe</h2>
+        <p>Wybierz zoptymalizowany zestaw ćwiczeń i zacznij jednym kliknięciem</p>
+      </div>
+
+      <div class="plans-grid">
+        <article *ngFor="let plan of plans" class="plan-card">
+          <div class="plan-card-header" [style.borderLeftColor]="plan.badgeColor">
+            <div class="plan-meta">
+              <span class="plan-level">{{ plan.level }}</span>
+              <span class="plan-time"><i class="pi pi-clock"></i> ~{{ plan.estimatedMinutes }} min</span>
+            </div>
+            <h3 class="plan-title">{{ plan.name }}</h3>
+            <p class="plan-tagline">{{ plan.tagline }}</p>
+          </div>
+
+          <div class="plan-exercises-preview">
+            <span class="preview-label">Zestaw ćwiczeń ({{ plan.exerciseNames.length }}):</span>
+            <ul class="exercise-names-list">
+              <li *ngFor="let exName of plan.exerciseNames">
+                <i class="pi pi-check-circle"></i>
+                <span>{{ exName }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="plan-footer">
+            <button
+              type="button"
+              class="start-plan-btn"
+              [style.backgroundColor]="plan.badgeColor"
+              (click)="startPlanWorkout(plan)">
+              <i class="pi pi-play"></i>
+              Rozpocznij ten trening
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATE 2: ACTIVE WORKOUT SESSION ================= -->
+  <section *ngIf="activeSession" class="active-workout-view">
+    <!-- WORKOUT TITLE & CONTROLS HEADER -->
+    <div class="session-top-card">
+      <div class="session-title-edit">
+        <label for="workout-title" class="title-label">Nazwa treningu:</label>
+        <div class="title-input-wrapper">
+          <input
+            id="workout-title"
+            type="text"
+            pInputText
+            [(ngModel)]="activeSession.name"
+            (ngModelChange)="saveState()"
+            class="workout-name-input" />
+        </div>
+      </div>
+
+      <div class="session-stats-bar">
+        <div class="stat-pill">
+          <span class="stat-num">{{ getFormattedDuration() }}</span>
+          <span class="stat-lbl">Czas trwania</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">{{ getCompletedSetsCount() }} / {{ getTotalSetsCount() }}</span>
+          <span class="stat-lbl">Ukończone serie</span>
+        </div>
+        <div class="stat-pill highlight">
+          <span class="stat-num">{{ getTotalVolume() }} kg</span>
+          <span class="stat-lbl">Tonaż całkowity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY EXERCISES IN ACTIVE WORKOUT -->
+    <div *ngIf="activeSession.items.length === 0" class="empty-session-card">
+      <i class="pi pi-info-circle empty-info-icon"></i>
+      <h3>Twój trening nie ma jeszcze ćwiczeń</h3>
+      <p>Kliknij poniższy przycisk, aby wybrać pierwsze ćwiczenie z bazy 25 ćwiczeń.</p>
+      <button type="button" class="add-ex-cta-btn" (click)="openAddExerciseDialog()">
+        <i class="pi pi-plus"></i>
+        Dodaj pierwsze ćwiczenie
+      </button>
+    </div>
+
+    <!-- LIST OF EXERCISES -->
+    <div class="exercises-tracker-list">
+      <div *ngFor="let item of activeSession.items; let i = index" class="exercise-tracker-card">
+        <!-- EXERCISE HEADER -->
+        <div class="item-header">
+          <div class="item-info">
+            <span class="exercise-number">{{ i + 1 }}</span>
+            <div class="exercise-title-group">
+              <h3 class="exercise-name">{{ item.exercise.name }}</h3>
+              <div class="exercise-tags">
+                <span class="muscle-tag">{{ item.exercise.category }}</span>
+                <span class="equipment-tag">{{ item.exercise.equipment }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-top-actions">
+            <button
+              type="button"
+              class="gif-toggle-btn"
+              [class.active]="gifVisibilityMap[item.exercise.id]"
+              (click)="toggleGif(item.exercise.id)"
+              title="Pokaż animację GIF ćwiczenia">
+              <i class="pi pi-image"></i>
+              <span>{{ gifVisibilityMap[item.exercise.id] ? 'Ukryj GIF' : 'Pokaż GIF' }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="remove-ex-btn"
+              (click)="removeExercise(i)"
+              title="Usuń ćwiczenie z treningu">
+              <i class="pi pi-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE GIF PREVIEW -->
+        <div *ngIf="gifVisibilityMap[item.exercise.id]" class="exercise-gif-drawer">
+          <img
+            [src]="item.exercise.gifUrl || 'assets/exercises/exercise_' + item.exercise.id + '.gif'"
+            [alt]="item.exercise.name"
+            class="mini-gif-img" />
+          <p class="mini-gif-instructions">{{ item.exercise.instructions }}</p>
+        </div>
+
+        <!-- SETS TABLE -->
+        <div class="sets-table-wrapper">
+          <table class="sets-table">
+            <thead>
+              <tr>
+                <th class="col-num">SERIA</th>
+                <th class="col-weight">CIĘŻAR (KG)</th>
+                <th class="col-reps">POWTÓRZENIA</th>
+                <th class="col-check">UKOŃCZONO</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let set of item.sets; let sIdx = index" [class.completed-row]="set.completed">
+                <!-- SET NUMBER -->
+                <td class="col-num">
+                  <span class="set-badge">{{ set.setNumber }}</span>
+                </td>
+
+                <!-- WEIGHT INPUT -->
+                <td class="col-weight">
+                  <div class="num-stepper">
+                    <button
+                      type="button"
+                      class="step-btn minus"
+                      (click)="set.weight = (set.weight > 2.5 ? set.weight - 2.5 : 0); saveState()">
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      step="2.5"
+                      min="0"
+                      [(ngModel)]="set.weight"
+                      (ngModelChange)="saveState()"
+                      class="set-input" />
+                    <button
+                      type="button"
+                      class="step-btn plus"
+                      (click)="set.weight = (set.weight || 0) + 2.5; saveState()">
+                      +
+                    </button>
+                  </div>
+                </td>
+
+                <!-- REPS INPUT -->
+                <td class="col-reps">
+                  <div class="num-stepper">
+                    <button
+                      type="button"
+                      class="step-btn minus"
+                      (click)="set.reps = (set.reps > 1 ? set.reps - 1 : 1); saveState()">
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      step="1"
+                      min="1"
+                      [(ngModel)]="set.reps"
+                      (ngModelChange)="saveState()"
+                      class="set-input" />
+                    <button
+                      type="button"
+                      class="step-btn plus"
+                      (click)="set.reps = (set.reps || 0) + 1; saveState()">
+                      +
+                    </button>
+                  </div>
+                </td>
+
+                <!-- COMPLETE CHECK BUTTON -->
+                <td class="col-check">
+                  <button
+                    type="button"
+                    class="check-btn"
+                    [class.checked]="set.completed"
+                    (click)="set.completed = !set.completed; onSetCompletedChange(set)"
+                    [title]="set.completed ? 'Kliknij, aby cofnąć serię' : 'Oznacz serię jako ukończoną'">
+                    <i class="pi pi-check"></i>
+                  </button>
+                </td>
+
+                <!-- DELETE SET -->
+                <td class="col-del">
+                  <button
+                    type="button"
+                    class="del-set-btn"
+                    (click)="removeSet(item, sIdx)"
+                    title="Usuń tę serię">
+                    <i class="pi pi-times"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ADD SET BUTTON -->
+        <div class="item-footer">
+          <button type="button" class="add-set-btn" (click)="addSet(item)">
+            <i class="pi pi-plus"></i>
+            Dodaj serię
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD EXERCISE ACTION BUTTON -->
+    <div class="add-exercise-bar">
+      <button type="button" class="add-exercise-large-btn" (click)="openAddExerciseDialog()">
+        <i class="pi pi-plus-circle"></i>
+        <span>Dodaj kolejne ćwiczenie z bazy (25)</span>
+      </button>
+    </div>
+
+    <!-- WORKOUT FINISH & CANCEL ACTION BAR -->
+    <div class="workout-action-footer">
+      <button type="button" class="cancel-workout-btn" (click)="cancelWorkout()">
+        <i class="pi pi-times"></i>
+        Anuluj trening
+      </button>
+
+      <button type="button" class="finish-workout-btn" (click)="openFinishDialog()">
+        <i class="pi pi-check-circle"></i>
+        Zakończ i zapisz trening
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- ADD EXERCISE DIALOG -->
+<p-dialog
+  [(visible)]="displayAddExerciseDialog"
+  [modal]="true"
+  [dismissableMask]="true"
+  [style]="{ width: '92vw', maxWidth: '640px' }"
+  styleClass="add-exercise-dialog"
+  header="Dodaj ćwiczenie do treningu">
+  
+  <div class="dialog-search-wrapper">
+    <i class="pi pi-search"></i>
+    <input
+      type="text"
+      pInputText
+      [(ngModel)]="exerciseSearchQuery"
+      (input)="filterAddExercises()"
+      placeholder="Szukaj po nazwie (np. wyciskanie, martwy ciąg, przysiad)..."
+      class="dialog-search-input" />
+  </div>
+
+  <div class="dialog-exercises-list">
+    <div
+      *ngFor="let ex of filteredAddExercises"
+      class="dialog-ex-item"
+      [class.already-in]="isExerciseInSession(ex.id)"
+      (click)="!isExerciseInSession(ex.id) && addSelectedExercise(ex)">
+      
+      <img
+        [src]="ex.gifUrl || 'assets/exercises/exercise_' + ex.id + '.gif'"
+        [alt]="ex.name"
+        class="dialog-ex-thumb" />
+
+      <div class="dialog-ex-info">
+        <h4 class="dialog-ex-title">{{ ex.name }}</h4>
+        <span class="dialog-ex-subtitle">{{ ex.category }} • {{ ex.equipment }}</span>
+      </div>
+
+      <div class="dialog-ex-action">
+        <span *ngIf="isExerciseInSession(ex.id)" class="added-tag">
+          <i class="pi pi-check"></i> W treningu
+        </span>
+        <button
+          *ngIf="!isExerciseInSession(ex.id)"
+          type="button"
+          class="dialog-add-btn">
+          <i class="pi pi-plus"></i> Dodaj
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<!-- FINISH WORKOUT SUMMARY MODAL -->
+<p-dialog
+  [(visible)]="displayFinishDialog"
+  [modal]="true"
+  [dismissableMask]="false"
+  [closable]="!savingWorkout"
+  [style]="{ width: '92vw', maxWidth: '480px' }"
+  styleClass="finish-workout-dialog"
+  header="Podsumowanie Treningu">
+
+  <div class="finish-dialog-content">
+    <div class="celebration-badge">
+      <i class="pi pi-trophy"></i>
+    </div>
+
+    <h3>Dobra robota!</h3>
+    <p>Oto podsumowanie Twojej dzisiejszej sesji treningowej:</p>
+
+    <div class="summary-stats-box">
+      <div class="summary-stat-row">
+        <span class="lbl"><i class="pi pi-clock"></i> Czas trwania:</span>
+        <span class="val">{{ summaryDurationFormatted }}</span>
+      </div>
+      <div class="summary-stat-row">
+        <span class="lbl"><i class="pi pi-list"></i> Ukończone serie:</span>
+        <span class="val">{{ summaryTotalSets }}</span>
+      </div>
+      <div class="summary-stat-row highlight">
+        <span class="lbl"><i class="pi pi-bolt"></i> Przerzucony tonaż:</span>
+        <span class="val">{{ summaryTotalWeight }} kg</span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="finish-dialog-footer">
+      <button
+        type="button"
+        class="finish-back-btn"
+        [disabled]="savingWorkout"
+        (click)="displayFinishDialog = false">
+        Wróć do treningu
+      </button>
+
+      <button
+        type="button"
+        class="finish-confirm-btn"
+        [disabled]="savingWorkout"
+        (click)="confirmFinishWorkout()">
+        <i *ngIf="!savingWorkout" class="pi pi-check"></i>
+        <i *ngIf="savingWorkout" class="pi pi-spin pi-spinner"></i>
+        {{ savingWorkout ? 'Zapisywanie...' : 'Zapisz i zakończ' }}
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom-nav">
+  <a routerLink="/dashboard" routerLinkActive="active" class="bottom-nav-item">
+    <i class="pi pi-home"></i>
+    <span>Pulpit</span>
+  </a>
+  <a routerLink="/exercises" routerLinkActive="active" class="bottom-nav-item">
+    <i class="pi pi-book"></i>
+    <span>Ćwiczenia</span>
+  </a>
+  <a routerLink="/workout" routerLinkActive="active" class="bottom-nav-item highlight-btn active">
+    <div class="workout-fab-circle">
+      <i class="pi pi-play"></i>
+    </div>
+    <span>Trening</span>
+  </a>
+</nav>
